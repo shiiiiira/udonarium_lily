@@ -123,7 +123,7 @@ export class RemoteControllerComponent implements OnInit, OnDestroy, AfterViewIn
   isEdit = false;
   editPalette = '';
 
-  private doubleClickTimer: NodeJS.Timer = null;
+  private doubleClickTimer: NodeJS.Timeout = null;
 
   charList: string[] = [];
 

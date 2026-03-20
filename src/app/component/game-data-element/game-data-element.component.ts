@@ -48,7 +48,7 @@ export class GameDataElementComponent implements OnInit, OnDestroy, AfterViewIni
   get currentValue(): number | string { return this._currentValue; }
   set currentValue(currentValue: number | string) { this._currentValue = currentValue; this.setUpdateTimer(); }
 
-  private updateTimer: NodeJS.Timer = null;
+  private updateTimer: NodeJS.Timeout = null;
 
   constructor(
     private panelService: PanelService,

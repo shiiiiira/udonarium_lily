@@ -8,7 +8,7 @@ import { PeerCursor } from '@udonarium/peer-cursor';
 import { FileSelecterComponent } from 'component/file-selecter/file-selecter.component';
 import { LobbyComponent } from 'component/lobby/lobby.component';
 import { ReConnectComponent } from 'component/re-connect/re-connect.component';
-import { AppConfigService } from 'service/app-config.service';
+import { AppConfig, AppConfigService } from 'service/app-config.service';
 import { ModalService } from 'service/modal.service';
 import { PanelService } from 'service/panel.service';
 
@@ -45,6 +45,9 @@ export class PeerMenuComponent implements OnInit, OnDestroy, AfterViewInit {
   dispDetailFlag = false;
 
   get myPeer(): PeerCursor { return PeerCursor.myCursor; }
+  
+  get config(): AppConfig { return AppConfigService.appConfig; }
+  get canUsePrivateSession(): boolean { return this.config.backend.mode != 'skyway2023'; }
 
   constructor(
     private tabletopActionService: TabletopActionService,
@@ -89,10 +92,10 @@ export class PeerMenuComponent implements OnInit, OnDestroy, AfterViewInit {
     this.targetUserId = '';
     if (targetUserId.length < 1) return;
     this.help = '';
-    let context = PeerContext.create(targetUserId);
-    if (context.isRoom) return;
+    let peer = PeerContext.create(targetUserId);
+    if (peer.isRoom) return;
     ObjectStore.instance.clearDeleteHistory();
-    Network.connect(context.peerId);
+    Network.connect(peer);
   }
 
   showLobby() {
@@ -153,8 +156,8 @@ export class PeerMenuComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   checkConnect(){
-    console.log("自身のUserid:" + this.networkService.peerContext.userId );
-    for (let context of this.networkService.peerContexts){
+    console.log("自身のUserid:" + this.networkService.peer.userId );
+    for (let context of this.networkService.peers){
       console.log("接続対象ID:" + context.peerId );
     }
   }

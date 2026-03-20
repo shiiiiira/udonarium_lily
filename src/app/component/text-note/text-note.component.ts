@@ -115,7 +115,7 @@ export class TextNoteComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  private calcFitHeightTimer: NodeJS.Timer = null;
+  private calcFitHeightTimer: NodeJS.Timeout = null;
 
   movableOption: MovableOption = {};
   rotableOption: RotableOption = {};

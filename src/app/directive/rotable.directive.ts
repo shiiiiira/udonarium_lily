@@ -59,7 +59,7 @@ export class RotableDirective implements AfterViewInit, OnDestroy {
   }
 
   private rotateOffset: number = 0;
-  private updateTimer: NodeJS.Timer = null;
+  private updateTimer: NodeJS.Timeout = null;
   private grabbingElement: HTMLElement = null;
   private input: InputHandler = null;
 

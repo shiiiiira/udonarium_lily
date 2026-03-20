@@ -27,8 +27,8 @@ export class TooltipDirective implements OnInit, AfterViewInit, OnDestroy {
   private callbackOnMouseLeave = (e) => this.onMouseLeave(e);
   private callbackOnMouseDown = (e) => this.onMouseDown(e);
 
-  private openTooltipTimer: NodeJS.Timer;
-  private closeTooltipTimer: NodeJS.Timer;
+  private openTooltipTimer: NodeJS.Timeout;
+  private closeTooltipTimer: NodeJS.Timeout;
 
   private tooltipComponentRef: ComponentRef<OverviewPanelComponent>
 

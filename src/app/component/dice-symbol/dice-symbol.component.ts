@@ -93,7 +93,7 @@ export class DiceSymbolComponent implements OnInit, AfterViewInit, OnDestroy {
 
   animeState: string = 'inactive';
 
-  private iconHiddenTimer: NodeJS.Timer = null;
+  private iconHiddenTimer: NodeJS.Timeout = null;
   get isIconHidden(): boolean { return this.iconHiddenTimer != null };
 
   gridSize: number = 50;
@@ -101,7 +101,7 @@ export class DiceSymbolComponent implements OnInit, AfterViewInit, OnDestroy {
   movableOption: MovableOption = {};
   rotableOption: RotableOption = {};
 
-  private doubleClickTimer: NodeJS.Timer = null;
+  private doubleClickTimer: NodeJS.Timeout = null;
   private doubleClickPoint = { x: 0, y: 0 };
 
   private input: InputHandler = null;
@@ -246,7 +246,7 @@ export class DiceSymbolComponent implements OnInit, AfterViewInit, OnDestroy {
     if (!this.isMine) {
       actions.push({
         name: '自分だけ見る', action: () => {
-          this.owner = Network.peerContext.userId;
+          this.owner = Network.peer.userId;
           SoundEffect.play(PresetSound.lock);
         }
       });

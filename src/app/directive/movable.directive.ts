@@ -82,7 +82,7 @@ export class MovableDirective implements AfterViewInit, OnDestroy {
   private width: number = 0;
   private ratio: number = 1.0;
 
-  private updateTimer: NodeJS.Timer = null;
+  private updateTimer: NodeJS.Timeout = null;
   private collidableElements: HTMLElement[] = [];
   private input: InputHandler = null;
 

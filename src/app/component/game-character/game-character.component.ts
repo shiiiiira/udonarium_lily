@@ -86,8 +86,8 @@ export class GameCharacterComponent implements OnInit, OnDestroy, AfterViewInit 
 
   rotableOption: RotableOption = {};
 
-  private highlightTimer: NodeJS.Timer;
-  private unhighlightTimer: NodeJS.Timer;
+  private highlightTimer: NodeJS.Timeout;
+  private unhighlightTimer: NodeJS.Timeout;
 
   get elevation(): number {
     return +((this.gameCharacter.posZ + (this.altitude * this.gridSize)) / this.gridSize).toFixed(1);
